@@ -610,6 +610,14 @@ double AdvancedDialog::PercentChange(double oldVal, double newVal)
 // cleared, MinMoves are set to defaults based on new image scale
 void AdvancedDialog::MakeImageScaleAdjustments()
 {
+    // The new step-size needs the camera's pixel size and the mount's calibration settings. A profile
+    // still being set up may have neither (for example a focal length entered before choosing gear).
+    if (!pCamera || !TheScope())
+    {
+        Debug.Write("Image scale has changed via AD UI, but with no camera or mount there is nothing to adjust\n");
+        return;
+    }
+
     auto binning = pCamera->GetBinning();
     auto focalLength = pFrame->GetFocalLength();
     auto pixelSize = pCamera->GetCameraPixelSize();
