@@ -111,7 +111,9 @@ static wxString HelpLink(wxBookCtrlBase *nb)
 
 static void EnableValidators(wxWindow *win)
 {
-    win->SetExtraStyle(wxWS_EX_VALIDATE_RECURSIVELY);
+    // Add the flag, keeping the window's other extra styles: replacing them drops the dialog's
+    // wxTOPLEVEL_EX_DIALOG, and wxGTK then ignores the title bar's close button on the modal dialog.
+    win->SetExtraStyle(win->GetExtraStyle() | wxWS_EX_VALIDATE_RECURSIVELY);
     for (auto kid : win->GetChildren())
         EnableValidators(kid);
 }
